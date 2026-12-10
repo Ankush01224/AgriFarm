@@ -10,7 +10,7 @@ import { User } from "../models/User.js";
 const router = Router();
 const roles = new Set(["farmer", "worker", "buyer"]);
 
-const SESSION_COOKIE = "agrifarm_session";
+const SESSION_COOKIE = "khetconnect_session";
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
 function normalizePhone(value) {
