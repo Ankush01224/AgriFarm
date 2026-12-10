@@ -1,0 +1,23 @@
+$kind: http-request
+name: Register
+method: POST
+url: '{{base_url}}/api/auth/register'
+order: 500
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{name}}",
+      "phone": "{{phone}}",
+      "password": "{{password}}",
+      "role": "{{role}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Registered (201) or phone already used (409)", function () {
+        pm.expect(pm.response.code).to.be.oneOf([201, 409]);
+      });

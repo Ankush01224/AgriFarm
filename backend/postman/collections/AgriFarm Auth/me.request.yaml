@@ -1,0 +1,12 @@
+$kind: http-request
+name: Me
+method: GET
+url: '{{base_url}}/api/auth/me'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Authenticated", function () {
+        pm.response.to.have.status(200);
+      });

@@ -1,0 +1,19 @@
+name: AgriFarm Local
+values:
+  - key: base_url
+    value: 'http://localhost:5004'
+    enabled: true
+  - key: phone
+    value: '5550001234'
+    type: secret
+    enabled: true
+  - key: password
+    value: 'Throwaway-Test-2026'
+    type: secret
+    enabled: true
+  - key: role
+    value: farmer
+    enabled: true
+  - key: name
+    value: Test User
+    enabled: true
